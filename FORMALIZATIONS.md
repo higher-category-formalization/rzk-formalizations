@@ -3,6 +3,25 @@
 The links below lead to the literate Rzk proofs and their mathematical context.
 See the [README](README.md#typechecking) for the typechecking instructions.
 
+## Scope of the results
+
+The labels below concern the comparison with a named source. **Conditional**
+means the indicated proof uses additional data or proves an internal variant.
+**Unverified** means the comparison remains open. Reserve **Source-faithful**
+for an independently checked application from the source hypotheses to the
+source conclusion. Treat entries without a recorded comparison as unverified
+for that purpose. [Hub #1387](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1387)
+tracks the evidence and outstanding comparisons.
+
+| Result | Scope of the current proof |
+| --- | --- |
+| Pointwise Kan extensions, 04 and 06 | **Conditional.** A family in ordinary `F` and `b` already supplies the varying cone vertices. The proofs establish transposition and compute the (co)unit. Deriving the adjoints from (co)completeness as in [GWB v4, §§4.1 and 5.1](https://arxiv.org/pdf/2501.13229v4#page=24) remains open. |
+| Quillen A, 05 | **Conditional.** Both internal implications are available. Relating them to the flat functors, diagrams and points in [GWB v4, §§5.2–5.3](https://arxiv.org/pdf/2501.13229v4#page=30) requires a comparison on each side. |
+| Kan comparisons, Fubini and sections | **Conditional** on the displayed choices. In particular, 10 and 17 take fiber data varying over the base, and 19 explicitly takes a dependent family of universal cones or cocones. |
+| Quillen B | **Conditional** on the coherent family in 32 or the small classifier in 49. Constructing that input from transition equivalences in [CCW 13.4.5](https://animarium.org/synthetic-category-theory/section/kan-extensions-categorical-colimits-and-descent/descent-and-quillen-s-theorem-b/index.html) remains open. |
+| Diagonal applications | **Unverified** against HTT. [99xa](src/categories/99xa-diagonal-cofinality.rzk.md) uses the internal criterion. [99xc](src/categories/99xc-diagonal-fubini-colimit.rzk.md) assumes a final diagonal and two colimit operations. [99zja](src/categories/99zja-binary-coproduct-diagonal.rzk.md) fixes the coproduct operation and injections. |
+| [Stability](src/categories/99y-stable-structures.rzk.md) | **Conditional** on chosen zero, fiber and cofiber data. [Hub #104](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/104) tracks the comparison with existence in Rezk types. |
+
 ## Functor types and adjunctions
 
 - [Final objects in function types](src/categories/01-final-objects.rzk.md)
@@ -26,9 +45,12 @@ See the [README](README.md#typechecking) for the typechecking instructions.
   assembles dependently chosen fiber cones and cocones into universal
   cones and cocones in the section type. Evaluation preserves the
   universal property and its representing maps.
-- [Quillen's theorem A](src/categories/05-quillen-theorem-a.rzk.md)
-  characterizes initial and final functors by weak contractibility of the
-  corresponding comma types. It proves that restriction along an initial
+- [Internal Quillen A criterion](src/categories/05-quillen-theorem-a.rzk.md)
+  tests restriction of sections of covariant and contravariant families.
+  For every ordinary `b : B`, it tests the corresponding comma type by maps
+  into all discrete types in the same universe. The comparison with
+  contractibility of a discrete reflection takes the reflection as data.
+  It proves that restriction along an initial
   functor preserves and reflects limits, and restriction along a final
   functor preserves and reflects colimits.
 - [Cofinality of maps between total types](src/categories/18-cofinality-of-total-types.rzk.md)
@@ -39,10 +61,10 @@ See the [README](README.md#typechecking) for the typechecking instructions.
 ## Kan extensions
 
 - [Pointwise right Kan extensions](src/categories/04-pointwise-right-kan-extensions.rzk.md)
-  constructs the right adjoint to precomposition from limits over
+  constructs the right adjoint to precomposition from a family of limits over
   $(b\downarrow u)$ and identifies its counit and transposition.
 - [Pointwise left Kan extensions](src/categories/06-pointwise-left-kan-extensions.rzk.md)
-  constructs the left adjoint to precomposition from colimits over
+  constructs the left adjoint to precomposition from a family of colimits over
   $(u\downarrow b)$ and identifies its unit and transposition.
 - [Identity and binary composition of pointwise Kan extensions](src/categories/08-kan-extension-composition.rzk.md)
   proves that the comparisons for the identity functor and for two
@@ -55,7 +77,7 @@ See the [README](README.md#typechecking) for the typechecking instructions.
   identifies both mates of a commuting square with restriction of the
   pointwise cones or cocones. Initiality of the right comma comparisons
   and finality of the left comma comparisons give the respective natural
-  isomorphisms, with weakly contractible comma criteria from Quillen's theorem A.
+  isomorphisms, with weakly contractible comma criteria from the internal test in 05.
 - [Fiberwise Kan extensions](src/categories/10-fiberwise-kan-extensions.rzk.md)
   computes the right Kan adjoint of a cartesian family and the left Kan
   adjoint of a cocartesian family using limits and colimits on their

@@ -5,13 +5,15 @@
 
 An AI-assisted formalization project for synthetic $(\infty,1)$-category theory
 in [Rzk](https://github.com/rzk-lang/rzk). It builds on simplicial homotopy type
-theory and develops reusable proofs of standard results in higher category
-theory.
+theory and develops reusable constructions in higher category theory.
 
 ## Formalizations
 
 The [formalization index](FORMALIZATIONS.md) groups the proof files by topic.
-Each literate Rzk file records its hypotheses and declarations.
+Read the [scope of the results](FORMALIZATIONS.md#scope-of-the-results)
+before citing a theorem. The Kan extensions use supplied families of cones.
+The Quillen A criterion uses internal sections. Their correspondence with
+the standard source statements remains open in [the Hub audit](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1387).
 
 - [Functor types and adjunctions](FORMALIZATIONS.md#functor-types-and-adjunctions)
 - [Limits and cofinality](FORMALIZATIONS.md#limits-and-cofinality)
@@ -44,11 +46,11 @@ specific theorem, also cite the mathematical sources given in its proof file.
 
 ## Working with AI
 
-Record the mathematical statement, its source, and its assumptions in the
-literate Rzk file. AI can help explore proof strategies, find existing lemmas,
-and draft and revise proof terms. Review the formal statement against the
-intended mathematics, and run `rzk typecheck` before committing a proof as
-complete.
+Read the [current Hub directives](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/README.md#current-project-goals)
+before taking work. Respect the library pause. For each advertised theorem,
+check whether a reader can supply every input from the cited source and
+recover its conclusion. Report this separately from `rzk typecheck` under
+the [independent review protocol](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/blob/main/okf/automation/adversarial-review.md).
 
 ## Contact
 
